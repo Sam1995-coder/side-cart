@@ -1,0 +1,570 @@
+
+/* =====================================================
+   Arch Side Cart – cart-drawer.css
+   All critical rules use !important to defeat Elementor
+   theme overrides that blank out colors/text.
+   ===================================================== */
+
+:root {
+    --arch-accent:   #ADFF2F;
+    --arch-bg:       #fff;
+    --arch-bg2:      #252525;
+    --arch-bg3:      #2e2e2e;
+    --arch-text:     #ffffff;
+    --arch-muted:    #999999;
+    --arch-border:   #3a3a3a;
+    --arch-red:      #ff4444;
+    --arch-radius:   12px;
+    --arch-width:    420px;
+    --arch-z:        99999;
+    --arch-trans:    0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- Overlay ---------- */
+.arch-cart-overlay {
+    display: none !important;
+    position: fixed !important;
+    left: auto !important;
+    float: none !important;
+    inset: 0 !important;
+    background: rgba(0,0,0,.6) !important;
+    z-index: calc(var(--arch-z) - 1) !important;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.arch-cart-overlay.arch-open {
+    display: block !important;
+}
+
+/* ---------- Drawer shell ---------- */
+.arch-cart-drawer {
+    position: fixed !important;
+    left: auto !important;
+    float: none !important;
+    top: 0 !important;
+    right: 0 !important;
+    left: auto !important;
+    bottom: 0 !important;
+    height: 100% !important;
+    width: var(--arch-width) !important;
+    max-width: 100vw !important;
+    background: #fff !important;
+    background-color: #fff !important;
+    color: #ffffff !important;
+    z-index: var(--arch-z) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    transform: translateX(100%) !important;
+    transition: transform var(--arch-trans) !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    box-shadow: -8px 0 40px rgba(0,0,0,.6) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+.arch-cart-drawer.arch-open {
+    transform: translateX(0) !important;
+}
+
+/* ---------- Inner wrapper ---------- */
+.arch-cart-drawer .arch-cart-inner {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    overflow: hidden !important;
+    background: #fff !important;
+    color: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* ---------- ALL children: reset theme interference ---------- */
+.arch-cart-drawer *,
+.arch-cart-drawer *::before,
+.arch-cart-drawer *::after {
+    box-sizing: border-box !important;
+    color: inherit;
+}
+
+/* ---------- Header ---------- */
+.arch-cart-drawer .arch-cart-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 20px 20px 16px !important;
+    border-bottom: 1px solid #e8e8e8 !important;
+    flex-shrink: 0 !important;
+    background: #fff !important;
+    color: #ffffff !important;
+}
+.arch-cart-drawer .arch-item-count {
+    display: block !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: .12em !important;
+    color: #999999 !important;
+    text-transform: uppercase !important;
+    margin-bottom: 2px !important;
+}
+.arch-cart-drawer .arch-cart-title {
+    font-size: 22px !important;
+    font-weight: 800 !important;
+    margin: 0 !important;
+    letter-spacing: .02em !important;
+    text-transform: uppercase !important;
+    color: #1d1d1f !important;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+}
+.arch-cart-drawer .arch-cart-close {
+    background: #252525 !important;
+    border: none !important;
+    color: #ffffff !important;
+    font-size: 20px !important;
+    cursor: pointer !important;
+    padding: 4px 8px !important;
+    border-radius: 6px !important;
+    transition: background .15s !important;
+    line-height: 1 !important;
+    box-shadow: none !important;
+}
+.arch-cart-drawer .arch-cart-close:hover {
+    background: #046bd2 !important;
+}
+
+/* ---------- Shipping bar ---------- */
+.arch-cart-drawer .arch-shipping-bar {
+    padding: 12px 20px 20px !important;
+    background: #fff !important;
+    flex-shrink: 0 !important;
+    border-bottom: 1px solid #e8e8e8;
+}
+.arch-cart-drawer .arch-shipping-label {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: .08em !important;
+    margin-bottom: 8px !important;
+    color: #999999 !important;
+    font-family: "Figtree";
+}
+.arch-cart-drawer .arch-shipping-label.arch-shipping-unlocked {
+    color: #046bd2 !important;
+}
+.arch-cart-drawer .arch-check {
+    color: #046bd2 !important;
+}
+.arch-cart-drawer .arch-progress-track {
+    width: 100% !important;
+    height: 8px !important;
+    background: #3a3a3a !important;
+    border-radius: 99px !important;
+    overflow: hidden !important;
+}
+.arch-cart-drawer .arch-progress-fill {
+    height: 100% !important;
+    background: #046bd2 !important;
+    border-radius: 99px !important;
+    transition: width .4s ease !important;
+    min-width: 4px !important;
+}
+
+/* ---------- Items list ---------- */
+.arch-cart-drawer .arch-cart-items {
+    flex: 1 !important;
+    overflow-y: auto !important;
+    padding: 8px 0 !important;
+    background: #fff !important;
+    color: #ffffff !important;
+    scrollbar-width: thin;
+    scrollbar-color: #2e2e2e transparent;
+}
+.arch-cart-drawer .arch-cart-items::-webkit-scrollbar { width: 5px; }
+.arch-cart-drawer .arch-cart-items::-webkit-scrollbar-thumb {
+    background: #2e2e2e;
+    border-radius: 4px;
+}
+
+.arch-cart-drawer .arch-empty {
+    text-align: center !important;
+    color: #999999 !important;
+    padding: 40px 20px !important;
+    font-size: 14px !important;
+}
+
+/* ---------- Single cart item ---------- */
+.arch-cart-drawer .arch-cart-item {
+    display: flex !important;
+    gap: 14px !important;
+    padding: 15px!important;
+    color: #ffffff !important;
+    margin: 20px;
+    background: #e8f2fb !important;
+    border: 1px solid rgba(4, 107, 210, 0.1);
+    border-radius: 12px;
+    transition: all 0.3s ease-in-out;
+}
+
+.arch-cart-drawer .arch-cart-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-color: rgba(4, 107, 210, 0.4);
+}
+
+.arch-cart-drawer .arch-item-image {
+    flex-shrink: 0 !important;
+    width: 80px !important;
+    height: 80px !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    background: #ededed !important;
+}
+.arch-cart-drawer .arch-item-image img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+}
+.arch-cart-drawer .arch-item-details {
+    flex: 1 !important;
+    min-width: 0 !important;
+}
+.arch-cart-drawer .arch-item-top {
+    display: flex !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+}
+.arch-cart-drawer .arch-item-info {
+    flex: 1 !important;
+    min-width: 0 !important;
+}
+.arch-cart-drawer .arch-item-name {
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    margin: 0 0 4px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    line-height: 1.3 !important;
+    color: #252525 !important;
+    background: none !important;
+    padding: 0 !important;
+    font-family: "Figtree";
+}
+.arch-cart-drawer .arch-item-meta {
+    font-size: 11px !important;
+    color: #999999 !important;
+    margin: 0 0 2px !important;
+}
+.arch-cart-drawer .arch-bundle-msg {
+    font-size: 13px !important;
+    color: #999999 !important;
+    margin: 4px 0 0 !important;
+    font-family: "Figtree";
+}
+.arch-cart-drawer .arch-coa {
+    color: var(--arch-accent) !important;
+    font-weight: 700 !important;
+}
+
+/* Prices */
+.arch-cart-drawer .arch-item-price-wrap {
+    text-align: right !important;
+    flex-shrink: 0 !important;
+}
+.arch-cart-drawer .arch-item-reg-price {
+    display: block !important;
+    font-size: 13px !important;
+    color: #999999 !important;
+    text-decoration: line-through !important;
+    margin-bottom: 2px !important;
+}
+.arch-cart-drawer .arch-item-price {
+    display: block !important;
+    font-size: 17px !important;
+    font-weight: 800 !important;
+    color: #252525 !important;
+}
+.arch-cart-drawer .arch-save-badge {
+    display: inline-block !important;
+    margin-top: 4px !important;
+    background: var(--arch-accent) !important;
+    color: #ffffff !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    padding: 2px 6px !important;
+    border-radius: 4px !important;
+    text-transform: uppercase !important;
+    letter-spacing: .04em !important;
+    font-family: "Figtree";
+}
+
+/* WooCommerce price override inside drawer */
+.arch-cart-drawer .woocommerce-Price-amount, .arch-cart-drawer .woocommerce-Price-currencySymbol {
+    color: inherit !important;
+    background: none !important;
+    font-family: "Figtree";
+}
+
+/* ---------- Qty controls ---------- */
+.arch-cart-drawer .arch-item-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin-top: 12px !important;
+}
+.arch-cart-drawer .arch-qty-wrap {
+    display: flex !important;
+    align-items: center !important;
+    background: #046bd2 !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    border: 1px solid #046bd2 !important;
+}
+.arch-cart-drawer .arch-qty-btn {
+    background: none !important;
+    border: none !important;
+    color: #ffffff !important;
+    font-size: 18px !important;
+    width: 32px !important;
+    height: 32px !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+.arch-cart-drawer .arch-qty-btn:hover {
+    background: rgba(255,255,255,.08) !important;
+}
+.arch-cart-drawer .arch-qty-num {
+    min-width: 28px !important;
+    text-align: center !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+}
+.arch-cart-drawer .arch-remove-btn {
+    background: none !important;
+    border: none !important;
+    color: #999999 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: .06em !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+    text-transform: uppercase !important;
+    box-shadow: none !important;
+}
+.arch-cart-drawer .arch-remove-btn:hover {
+    color: #ff4444 !important;
+}
+
+/* ---------- Upsell banner ---------- */
+.arch-cart-drawer .arch-upsell-banner {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    border-radius: 10px !important;
+    margin: 0 20px 4px !important;
+    padding: 10px 12px !important;
+    color: #252525 !important;
+    background: #e8f2fb;
+    border: 1px solid rgba(4, 107, 210, 0.1);
+    transition: all 0.3s ease-in-out;
+}
+
+.arch-cart-drawer .arch-upsell-banner:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-color: rgba(4, 107, 210, 0.4);
+}
+
+.arch-cart-drawer .arch-tag-icon {
+    font-size: 16px !important;
+    flex-shrink: 0 !important;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.5rem;
+    background: #ffffff;
+    border: 1px solid rgba(4, 107, 210, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+.arch-cart-drawer .arch-upsell-text {
+    flex: 1 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: .04em !important;
+    color: #252525 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    font-family: "Figtree";
+}
+
+.arch-cart-drawer .arch-upsell-text p {
+    margin-bottom: 0 !important;
+}
+
+.arch-cart-drawer .arch-add-one-btn {
+    background: var(--arch-accent) !important;
+    color: #fff !important;
+    border: none !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: .06em !important;
+    padding: 7px 14px !important;
+    border-radius: 7px !important;
+    cursor: pointer !important;
+    text-transform: uppercase !important;
+    flex-shrink: 0 !important;
+    box-shadow: none !important;
+}
+
+/* ---------- Rewards ---------- */
+.arch-cart-drawer .arch-rewards {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin: 8px 20px !important;
+    padding: 14px 16px !important;
+    background: #252525 !important;
+    border: 1px solid #3a3a3a !important;
+    border-radius: 12px !important;
+    color: #ffffff !important;
+    flex-shrink: 0 !important;
+}
+.arch-cart-drawer .arch-rewards-icon {
+    font-size: 20px !important;
+    color: var(--arch-accent) !important;
+    flex-shrink: 0 !important;
+}
+.arch-cart-drawer .arch-rewards-text {
+    flex: 1 !important;
+}
+.arch-cart-drawer .arch-rewards-text p {
+    margin: 0 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    color: #ffffff !important;
+}
+.arch-cart-drawer .arch-rewards-sub {
+    font-size: 11px !important;
+    color: #999999 !important;
+    font-weight: 400 !important;
+}
+.arch-cart-drawer .arch-accent {
+    color: var(--arch-accent) !important;
+}
+.arch-cart-drawer .arch-rewards-arrow {
+    color: #999999 !important;
+    font-size: 18px !important;
+    flex-shrink: 0 !important;
+}
+
+/* ---------- Footer ---------- */
+.arch-cart-drawer .arch-cart-footer {
+    padding: 16px 20px 24px !important;
+    border-top: 1px solid #e8e8e8;
+    flex-shrink: 0 !important;
+    background: #fff !important;
+    color: #252525 !important;
+}
+.arch-cart-drawer .arch-subtotal-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: baseline !important;
+    margin-bottom: 4px !important;
+}
+.arch-cart-drawer .arch-subtotal-label {
+    font-size: 18px !important;
+    line-height: 28px !important;
+    font-weight: 800 !important;
+    color: #252525 !important;
+    font-family: "Figtree";
+}
+.arch-cart-drawer .arch-subtotal-amount {
+    font-size: 22px !important;
+    font-weight: 800 !important;
+    color: #252525 !important;
+    font-family: "Figtree";
+}
+.arch-cart-drawer .arch-tax-note {
+    font-size: 13px !important;
+    color: #999999 !important;
+    margin: 0 0 14px !important;
+    font-family: "Figtree";
+}
+.arch-cart-drawer .arch-checkout-btn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    background: var(--arch-accent) !important;
+    background-color: var(--arch-accent) !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-size: 15px !important;
+    line-height: 25px !important;
+    font-weight: 800 !important;
+    letter-spacing: .06em !important;
+    text-transform: uppercase !important;
+    padding: 16px !important;
+    border-radius: 50px !important;
+    margin-bottom: 14px !important;
+    border: none !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+    font-family: "Figtree";
+}
+.arch-cart-drawer .arch-checkout-btn:hover {
+    opacity: .9 !important;
+    color: #fff !important;
+    text-decoration: none !important;
+}
+.arch-cart-drawer .arch-view-cart {
+    display: block !important;
+    text-align: center !important;
+    color: #046bd2 !important;
+    text-decoration: underline !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    letter-spacing: .06em !important;
+    text-transform: uppercase !important;
+    opacity: 1 !important;
+    background: none !important;
+    font-family: "Figtree";
+}
+.arch-cart-drawer .arch-view-cart:hover {
+    opacity: 1 !important;
+    color: #046bd2 !important;
+}
+
+/* ---------- Loading state ---------- */
+.arch-cart-drawer .arch-loading {
+    pointer-events: none !important;
+    opacity: .5 !important;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+    .arch-cart-drawer {
+        width: 100vw !important;
+    }
+}
+
