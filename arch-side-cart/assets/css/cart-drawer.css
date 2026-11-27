@@ -1,0 +1,647 @@
+/* =====================================================
+   Arch Side Cart – cart-drawer.css
+   Colours come from CSS variables set from the admin
+   (Accent colour). Key rules use !important so theme /
+   page-builder styles can't blank out colours or text.
+   ===================================================== */
+
+:root {
+    --arch-accent:      #046bd2;
+    --arch-accent-rgb:  4, 107, 210;
+    --arch-accent-ink:  #ffffff;   /* text colour on top of the accent */
+    --arch-ink:         #1d1d1f;
+    --arch-ink-2:       #252525;
+    --arch-muted:       #8a8a8f;
+    --arch-line:        #e8e8ec;
+    --arch-surface:     #ffffff;
+    --arch-width:       420px;
+    --arch-z:           99999;
+    --arch-trans:       0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    --arch-font:        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Stop the page scrolling behind the open drawer */
+body.arch-drawer-open {
+    overflow: hidden !important;
+}
+
+/* ---------- Overlay ---------- */
+.arch-cart-overlay {
+    display: none !important;
+    position: fixed !important;
+    inset: 0 !important;
+    float: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: rgba(15, 23, 42, .55) !important;
+    z-index: calc(var(--arch-z) - 1) !important;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+.arch-cart-overlay.arch-open {
+    display: block !important;
+}
+
+/* ---------- Drawer shell ---------- */
+.arch-cart-drawer {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: auto !important;
+    float: none !important;
+    height: 100% !important;
+    width: min(var(--arch-width), 100vw) !important;
+    max-width: 100vw !important;
+    background: var(--arch-surface) !important;
+    color: var(--arch-ink) !important;
+    z-index: var(--arch-z) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    transform: translateX(100%) !important;
+    visibility: hidden !important;
+    transition: transform var(--arch-trans), visibility 0s linear var(--arch-trans) !important;
+    font-family: var(--arch-font) !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    box-shadow: -10px 0 40px rgba(15, 23, 42, .25) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    opacity: 1 !important;
+    -webkit-text-size-adjust: 100%;
+}
+.arch-cart-drawer.arch-open {
+    transform: translateX(0) !important;
+    visibility: visible !important;
+    transition: transform var(--arch-trans), visibility 0s !important;
+}
+@supports (height: 100dvh) {
+    .arch-cart-drawer { height: 100dvh !important; }
+}
+
+/* ---------- Inner wrapper ---------- */
+.arch-cart-drawer .arch-cart-inner {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    background: var(--arch-surface) !important;
+    color: var(--arch-ink) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transition: opacity .2s;
+}
+
+/* ---------- Reset theme interference ---------- */
+.arch-cart-drawer *,
+.arch-cart-drawer *::before,
+.arch-cart-drawer *::after {
+    box-sizing: border-box !important;
+}
+.arch-cart-drawer p { margin: 0; }
+
+/* ---------- Header ---------- */
+.arch-cart-drawer .arch-cart-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    padding: 18px 20px 14px !important;
+    border-bottom: 1px solid var(--arch-line) !important;
+    flex-shrink: 0 !important;
+    background: var(--arch-surface) !important;
+}
+.arch-cart-drawer .arch-item-count {
+    display: block !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: .12em !important;
+    color: var(--arch-muted) !important;
+    text-transform: uppercase !important;
+    margin-bottom: 2px !important;
+}
+.arch-cart-drawer .arch-cart-title {
+    font-family: var(--arch-font) !important;
+    font-size: 22px !important;
+    font-weight: 800 !important;
+    margin: 0 !important;
+    letter-spacing: .02em !important;
+    line-height: 1.2 !important;
+    text-transform: uppercase !important;
+    color: var(--arch-ink) !important;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+}
+.arch-cart-drawer .arch-cart-close {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 38px !important;
+    height: 38px !important;
+    background: #f1f1f4 !important;
+    border: none !important;
+    color: var(--arch-ink-2) !important;
+    font-size: 16px !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+    border-radius: 10px !important;
+    transition: background .15s, color .15s !important;
+    line-height: 1 !important;
+    box-shadow: none !important;
+    flex-shrink: 0 !important;
+}
+.arch-cart-drawer .arch-cart-close:hover,
+.arch-cart-drawer .arch-cart-close:focus-visible {
+    background: var(--arch-accent) !important;
+    color: var(--arch-accent-ink) !important;
+}
+
+/* ---------- Shipping bar ---------- */
+.arch-cart-drawer .arch-shipping-bar {
+    padding: 14px 20px 16px !important;
+    background: var(--arch-surface) !important;
+    flex-shrink: 0 !important;
+    border-bottom: 1px solid var(--arch-line) !important;
+}
+.arch-cart-drawer .arch-shipping-label {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: .06em !important;
+    margin-bottom: 10px !important;
+    color: var(--arch-muted) !important;
+    font-family: var(--arch-font) !important;
+}
+.arch-cart-drawer .arch-shipping-label strong {
+    color: var(--arch-ink) !important;
+    font-weight: 800 !important;
+}
+.arch-cart-drawer .arch-shipping-label.arch-shipping-unlocked {
+    color: var(--arch-accent) !important;
+}
+.arch-cart-drawer .arch-check {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 18px !important;
+    height: 18px !important;
+    border-radius: 50% !important;
+    background: var(--arch-accent) !important;
+    color: var(--arch-accent-ink) !important;
+    font-size: 11px !important;
+    flex-shrink: 0 !important;
+}
+.arch-cart-drawer .arch-progress-track {
+    width: 100% !important;
+    height: 8px !important;
+    background: #e9e9ee !important;
+    border-radius: 99px !important;
+    overflow: hidden !important;
+}
+.arch-cart-drawer .arch-progress-fill {
+    height: 100% !important;
+    background: var(--arch-accent) !important;
+    border-radius: 99px !important;
+    transition: width .4s ease !important;
+    min-width: 4px !important;
+}
+
+/* ---------- Items list ---------- */
+.arch-cart-drawer .arch-cart-items {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: 16px 16px 8px !important;
+    background: var(--arch-surface) !important;
+    scrollbar-width: thin;
+    scrollbar-color: #cfcfd6 transparent;
+}
+.arch-cart-drawer .arch-cart-items::-webkit-scrollbar { width: 5px; }
+.arch-cart-drawer .arch-cart-items::-webkit-scrollbar-thumb {
+    background: #cfcfd6;
+    border-radius: 4px;
+}
+
+.arch-cart-drawer .arch-empty {
+    text-align: center !important;
+    color: var(--arch-muted) !important;
+    padding: 48px 20px !important;
+    font-size: 15px !important;
+}
+
+/* ---------- Single cart item ---------- */
+.arch-cart-drawer .arch-cart-item {
+    display: flex !important;
+    gap: 14px !important;
+    padding: 14px !important;
+    margin: 0 0 10px !important;
+    background: rgba(var(--arch-accent-rgb), .08) !important;
+    border: 1px solid rgba(var(--arch-accent-rgb), .14) !important;
+    border-radius: 14px !important;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.arch-cart-drawer .arch-cart-item:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, .08);
+    border-color: rgba(var(--arch-accent-rgb), .4) !important;
+}
+
+.arch-cart-drawer .arch-item-image {
+    flex-shrink: 0 !important;
+    width: 76px !important;
+    height: 76px !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    background: #ededf0 !important;
+}
+.arch-cart-drawer .arch-item-image img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    object-fit: cover !important;
+    display: block !important;
+    margin: 0 !important;
+}
+.arch-cart-drawer .arch-item-details {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+.arch-cart-drawer .arch-item-top {
+    display: flex !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+}
+.arch-cart-drawer .arch-item-info {
+    flex: 1 !important;
+    min-width: 0 !important;
+}
+.arch-cart-drawer .arch-item-name {
+    font-family: var(--arch-font) !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    margin: 0 0 4px !important;
+    text-transform: uppercase !important;
+    letter-spacing: .04em !important;
+    line-height: 1.3 !important;
+    color: var(--arch-ink-2) !important;
+    background: none !important;
+    padding: 0 !important;
+    overflow-wrap: anywhere;
+}
+.arch-cart-drawer .arch-item-meta {
+    font-size: 11.5px !important;
+    color: var(--arch-muted) !important;
+    margin: 0 0 2px !important;
+}
+.arch-cart-drawer .arch-bundle-msg {
+    font-family: var(--arch-font) !important;
+    font-size: 12.5px !important;
+    color: var(--arch-muted) !important;
+    margin: 4px 0 0 !important;
+}
+.arch-cart-drawer .arch-coa {
+    color: var(--arch-accent) !important;
+    font-weight: 700 !important;
+}
+
+/* Prices */
+.arch-cart-drawer .arch-item-price-wrap {
+    text-align: right !important;
+    flex-shrink: 0 !important;
+}
+.arch-cart-drawer .arch-item-reg-price {
+    display: block !important;
+    font-size: 12.5px !important;
+    color: var(--arch-muted) !important;
+    text-decoration: line-through !important;
+    margin-bottom: 2px !important;
+}
+.arch-cart-drawer .arch-item-price {
+    display: block !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    color: var(--arch-ink-2) !important;
+}
+.arch-cart-drawer .arch-save-badge {
+    display: inline-block !important;
+    margin-top: 4px !important;
+    background: var(--arch-accent) !important;
+    color: var(--arch-accent-ink) !important;
+    font-size: 10.5px !important;
+    font-weight: 800 !important;
+    padding: 2px 6px !important;
+    border-radius: 5px !important;
+    text-transform: uppercase !important;
+    letter-spacing: .04em !important;
+    font-family: var(--arch-font) !important;
+    white-space: nowrap !important;
+}
+
+/* WooCommerce price override inside drawer */
+.arch-cart-drawer .woocommerce-Price-amount,
+.arch-cart-drawer .woocommerce-Price-currencySymbol {
+    color: inherit !important;
+    background: none !important;
+    font-family: inherit !important;
+}
+
+/* ---------- Qty controls ---------- */
+.arch-cart-drawer .arch-item-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    margin-top: 12px !important;
+}
+.arch-cart-drawer .arch-qty-wrap {
+    display: inline-flex !important;
+    align-items: center !important;
+    background: var(--arch-accent) !important;
+    border-radius: 9px !important;
+    overflow: hidden !important;
+    border: 1px solid var(--arch-accent) !important;
+}
+.arch-cart-drawer .arch-qty-btn {
+    background: none !important;
+    border: none !important;
+    color: var(--arch-accent-ink) !important;
+    font-size: 18px !important;
+    width: 34px !important;
+    height: 34px !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    min-height: 0 !important;
+}
+.arch-cart-drawer .arch-qty-btn:hover,
+.arch-cart-drawer .arch-qty-btn:focus-visible {
+    background: rgba(255, 255, 255, .18) !important;
+}
+.arch-cart-drawer .arch-qty-num {
+    min-width: 30px !important;
+    text-align: center !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: var(--arch-accent-ink) !important;
+}
+.arch-cart-drawer .arch-remove-btn {
+    background: none !important;
+    border: none !important;
+    color: var(--arch-muted) !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: .06em !important;
+    cursor: pointer !important;
+    padding: 8px 0 !important;
+    text-transform: uppercase !important;
+    box-shadow: none !important;
+    min-height: 0 !important;
+}
+.arch-cart-drawer .arch-remove-btn:hover,
+.arch-cart-drawer .arch-remove-btn:focus-visible {
+    color: #e11d48 !important;
+}
+
+/* ---------- Upsell banner ---------- */
+.arch-cart-drawer .arch-upsell-banner {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    border-radius: 12px !important;
+    margin: -2px 0 12px !important;
+    padding: 10px 12px !important;
+    color: var(--arch-ink-2) !important;
+    background: rgba(var(--arch-accent-rgb), .08) !important;
+    border: 1px dashed rgba(var(--arch-accent-rgb), .35) !important;
+}
+.arch-cart-drawer .arch-tag-icon {
+    font-size: 15px !important;
+    flex-shrink: 0 !important;
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 8px !important;
+    background: #fff !important;
+    border: 1px solid rgba(var(--arch-accent-rgb), .16) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+}
+.arch-cart-drawer .arch-upsell-text {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: .03em !important;
+    color: var(--arch-ink-2) !important;
+    font-family: var(--arch-font) !important;
+    line-height: 1.35 !important;
+}
+.arch-cart-drawer .arch-upsell-text b { font-weight: 800 !important; }
+.arch-cart-drawer .arch-upsell-text p {
+    margin: 2px 0 0 !important;
+    font-size: 10.5px !important;
+    font-weight: 600 !important;
+    color: var(--arch-muted) !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+.arch-cart-drawer .arch-add-one-btn {
+    background: var(--arch-accent) !important;
+    color: var(--arch-accent-ink) !important;
+    border: none !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: .06em !important;
+    padding: 8px 14px !important;
+    border-radius: 8px !important;
+    cursor: pointer !important;
+    text-transform: uppercase !important;
+    flex-shrink: 0 !important;
+    box-shadow: none !important;
+    min-height: 0 !important;
+    transition: filter .15s;
+}
+.arch-cart-drawer .arch-add-one-btn:hover { filter: brightness(.92); }
+
+/* ---------- Footer ---------- */
+.arch-cart-drawer .arch-cart-footer {
+    padding: 16px 20px 24px !important;
+    padding-bottom: max(24px, env(safe-area-inset-bottom)) !important;
+    border-top: 1px solid var(--arch-line) !important;
+    flex-shrink: 0 !important;
+    background: var(--arch-surface) !important;
+    color: var(--arch-ink-2) !important;
+    box-shadow: 0 -8px 20px rgba(15, 23, 42, .04);
+}
+.arch-cart-drawer .arch-subtotal-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: baseline !important;
+    margin-bottom: 4px !important;
+}
+.arch-cart-drawer .arch-subtotal-label {
+    font-size: 17px !important;
+    line-height: 1.5 !important;
+    font-weight: 800 !important;
+    color: var(--arch-ink-2) !important;
+    font-family: var(--arch-font) !important;
+}
+.arch-cart-drawer .arch-subtotal-amount {
+    font-size: 22px !important;
+    font-weight: 800 !important;
+    color: var(--arch-ink-2) !important;
+    font-family: var(--arch-font) !important;
+}
+.arch-cart-drawer .arch-tax-note {
+    font-size: 12.5px !important;
+    color: var(--arch-muted) !important;
+    margin: 0 0 14px !important;
+    font-family: var(--arch-font) !important;
+}
+.arch-cart-drawer .arch-checkout-btn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    background: var(--arch-accent) !important;
+    color: var(--arch-accent-ink) !important;
+    text-decoration: none !important;
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+    font-weight: 800 !important;
+    letter-spacing: .06em !important;
+    text-transform: uppercase !important;
+    padding: 15px 16px !important;
+    border-radius: 50px !important;
+    margin-bottom: 12px !important;
+    border: none !important;
+    box-shadow: 0 6px 16px rgba(var(--arch-accent-rgb), .3) !important;
+    cursor: pointer !important;
+    font-family: var(--arch-font) !important;
+    transition: filter .15s, transform .15s !important;
+}
+.arch-cart-drawer .arch-checkout-btn:hover,
+.arch-cart-drawer .arch-checkout-btn:focus-visible {
+    filter: brightness(.93);
+    transform: translateY(-1px);
+    color: var(--arch-accent-ink) !important;
+    text-decoration: none !important;
+}
+.arch-cart-drawer .arch-view-cart {
+    display: block !important;
+    text-align: center !important;
+    color: var(--arch-accent) !important;
+    text-decoration: underline !important;
+    font-size: 12.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: .06em !important;
+    text-transform: uppercase !important;
+    padding: 6px 0 !important;
+    background: none !important;
+    font-family: var(--arch-font) !important;
+}
+.arch-cart-drawer .arch-view-cart:hover { color: var(--arch-accent) !important; opacity: .8; }
+
+/* ---------- Focus visibility ---------- */
+.arch-cart-drawer a:focus-visible,
+.arch-cart-drawer button:focus-visible {
+    outline: 2px solid var(--arch-accent) !important;
+    outline-offset: 2px !important;
+}
+
+/* ---------- Loading state ---------- */
+.arch-cart-drawer .arch-loading {
+    pointer-events: none !important;
+    opacity: .55 !important;
+}
+
+/* [arch_buy_now] button */
+.arch-buy-now-btn.arch-buy-now-loading {
+    opacity: .6;
+    pointer-events: none;
+}
+
+/* =====================================================
+   Responsive
+   ===================================================== */
+
+/* Phones & small tablets: full-width drawer */
+@media (max-width: 480px) {
+    .arch-cart-drawer {
+        width: 100vw !important;
+    }
+    .arch-cart-drawer .arch-cart-header      { padding: 14px 16px 12px !important; }
+    .arch-cart-drawer .arch-cart-title       { font-size: 19px !important; }
+    .arch-cart-drawer .arch-shipping-bar     { padding: 12px 16px 14px !important; }
+    .arch-cart-drawer .arch-shipping-label   { font-size: 11.5px !important; letter-spacing: .04em !important; }
+    .arch-cart-drawer .arch-cart-items       { padding: 12px 12px 6px !important; }
+    .arch-cart-drawer .arch-cart-footer      { padding: 14px 16px 20px !important; padding-bottom: max(20px, env(safe-area-inset-bottom)) !important; }
+    .arch-cart-drawer .arch-subtotal-amount  { font-size: 20px !important; }
+    .arch-cart-drawer .arch-checkout-btn     { padding: 16px !important; font-size: 14px !important; }
+
+    /* Bigger touch targets */
+    .arch-cart-drawer .arch-qty-btn          { width: 40px !important; height: 40px !important; }
+    .arch-cart-drawer .arch-cart-close       { width: 42px !important; height: 42px !important; }
+    .arch-cart-drawer .arch-remove-btn       { padding: 12px 4px !important; }
+}
+
+/* Narrow phones: stack the price under the product name */
+@media (max-width: 400px) {
+    .arch-cart-drawer .arch-cart-item        { gap: 10px !important; padding: 12px !important; }
+    .arch-cart-drawer .arch-item-image       { width: 64px !important; height: 64px !important; }
+    .arch-cart-drawer .arch-item-top         { flex-direction: column !important; gap: 6px !important; }
+    .arch-cart-drawer .arch-item-price-wrap  {
+        display: flex !important;
+        align-items: baseline !important;
+        flex-wrap: wrap !important;
+        gap: 4px 8px !important;
+        text-align: left !important;
+    }
+    .arch-cart-drawer .arch-item-price-wrap > * { margin: 0 !important; }
+    .arch-cart-drawer .arch-item-reg-price   { order: 2; }
+    .arch-cart-drawer .arch-item-price       { order: 1; }
+    .arch-cart-drawer .arch-save-badge       { order: 3; }
+
+    /* Let the upsell message wrap instead of being cut off */
+    .arch-cart-drawer .arch-upsell-banner    { flex-wrap: wrap !important; }
+    .arch-cart-drawer .arch-upsell-text      { flex-basis: calc(100% - 50px) !important; }
+    .arch-cart-drawer .arch-upsell-text p    { white-space: normal !important; }
+    .arch-cart-drawer .arch-add-one-btn      { width: 100% !important; padding: 11px 14px !important; }
+}
+
+/* Short landscape phones: keep the footer from eating the whole screen */
+@media (max-height: 520px) {
+    .arch-cart-drawer .arch-cart-header      { padding-top: 10px !important; padding-bottom: 8px !important; }
+    .arch-cart-drawer .arch-shipping-bar     { padding-top: 8px !important; padding-bottom: 10px !important; }
+    .arch-cart-drawer .arch-cart-footer      { padding-top: 10px !important; padding-bottom: 12px !important; }
+    .arch-cart-drawer .arch-tax-note         { margin-bottom: 8px !important; }
+    .arch-cart-drawer .arch-checkout-btn     { padding: 11px !important; margin-bottom: 6px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .arch-cart-drawer,
+    .arch-cart-drawer * {
+        transition: none !important;
+    }
+}
+
+/* Admin-only shortcode error notice (replaces former inline style). */
+.arch-buy-now-error { color: #c00; }
